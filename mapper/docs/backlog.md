@@ -6,6 +6,12 @@
   running hands the URL to the running Chromium, then the second launcher's
   exit trap kills the server behind the new tab.
 - Offline tiles and tile caching.
+- Geocoding search. Commit 2a6f589 built a typeahead search box on over-coder's
+  `/v1/autocomplete` and was reverted: over-coder finds nothing until a whole
+  town name is typed, does not complete partial words, ignores `focus.point`,
+  and has no named places. It needs a town filled in from the focus point and
+  prefix matching on the last word first, or a typeahead geocoder such as
+  Photon in its place.
 - Reading the wider slot configuration.
 - Per-style memory of the Text, Buildings and label color settings. One setting
   shared by all five styles is a statement about the screen, not about Liberty.
