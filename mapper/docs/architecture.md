@@ -46,7 +46,7 @@ a no-op store instead of crashing the page; `main.jsx`, `places.jsx`,
 
 | Key | Module | Shape | Fallback on missing or invalid |
 |---|---|---|---|
-| `mapper.view` | `view.js` | `{center:[lon,lat], zoom, bearing, pitch}` | zoom 3.5 at `[-98.5795, 39.8283]`, bearing 0, pitch 0 |
+| `mapper.view` | `view.js` | `{center:[lon,lat], zoom, bearing, pitch}` | zoom 12 over Schenectady `[-73.9396, 42.8142]`, bearing 0, pitch 0 |
 | `mapper.style` | `styles.js` | one of the five style ids | `liberty` |
 | `mapper.tweaks` | `tweaks.js` | `{textScale, buildingMinZoom}` | `{1, 13}`, whole document on any bad field |
 | `mapper.colors` | `colors.js` | `{places, streets, pois, water}` | per group; a bad color resets only its own group |

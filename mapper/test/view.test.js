@@ -64,6 +64,10 @@ test('saving an invalid view writes nothing', () => {
   assert.equal(store.raw.size, 0)
 })
 
+test('the default view is Schenectady', () => {
+  assert.deepEqual(DEFAULT_VIEW, { center: [-73.9396, 42.8142], zoom: 12, bearing: 0, pitch: 0 })
+})
+
 test('the default view is itself valid', () => {
   assert.deepEqual(validateView(DEFAULT_VIEW), DEFAULT_VIEW)
 })

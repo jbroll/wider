@@ -41,8 +41,8 @@ app's, because the browser stores them per address. Use
 
 The map view (center, zoom, bearing, pitch) is saved to `localStorage`
 under `mapper.view` on `moveend`, 300ms after movement stops. On load, a
-missing or invalid stored value falls back to the default view: zoom 3.5
-over the continental US, bearing 0, pitch 0.
+missing or invalid stored value falls back to the default view: zoom 12
+over Schenectady, bearing 0, pitch 0.
 
 ## Map style
 

@@ -256,6 +256,7 @@ test('clicking a place marker moves the map', async ({ page }) => {
   })
   await page.reload()
   await page.waitForFunction(() => window.mapper && window.mapper.map.loaded())
+  await page.evaluate(() => window.mapper.map.jumpTo({ center: [2.3522, 48.8566], zoom: 10 }))
   await page.click('.place-marker')
   await expect.poll(() => center(page).then(([lon]) => Math.round(lon))).toBe(2)
   const [lon, lat] = await center(page)

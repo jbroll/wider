@@ -1,6 +1,6 @@
 export const VIEW_KEY = 'mapper.view'
 
-export const DEFAULT_VIEW = { center: [-98.5795, 39.8283], zoom: 3.5, bearing: 0, pitch: 0 }
+export const DEFAULT_VIEW = { center: [-73.9396, 42.8142], zoom: 12, bearing: 0, pitch: 0 }
 
 const num = (v) => typeof v === 'number' && Number.isFinite(v)
 
