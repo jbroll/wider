@@ -68,11 +68,11 @@ test('directionsUrl encodes the token', () => {
   assert.equal(directionsUrl('?token=a%26b'), DIRECTIONS + '?token=a%26b')
 })
 
-test('directionsUrl resolves under the page path, local or mounted', () => {
+test('directionsUrl resolves under the page path, local or deployed', () => {
   assert.equal(new URL(directionsUrl(), 'http://127.0.0.1:8737/').href,
     'http://127.0.0.1:8737/' + DIRECTIONS)
-  assert.equal(new URL(directionsUrl('?token=' + TOKEN), 'https://apps.rkroll.com/mapper/?token=' + TOKEN).href,
-    'https://apps.rkroll.com/mapper/' + DIRECTIONS + '?token=' + TOKEN)
+  assert.equal(new URL(directionsUrl('?token=' + TOKEN), 'https://mapper.rkroll.com/?token=' + TOKEN).href,
+    'https://mapper.rkroll.com/' + DIRECTIONS + '?token=' + TOKEN)
 })
 
 test('buildBody orders coordinates as [lon, lat] in selection order', () => {

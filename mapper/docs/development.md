@@ -75,5 +75,5 @@ No linter is configured.
 ## Release
 
 None. The package is private (`"private": true`, version `0.1.0`) and runs
-from the checkout. The web copy at `apps.rkroll.com/mapper/` is deployed with
-deploy.sh; see [install.md](install.md#deploying-to-appsrkrollcom).
+from the checkout. The web copy at `mapper.rkroll.com` is deployed with
+deploy.sh; see [install.md](install.md#deploying-to-mapperrkrollcom).

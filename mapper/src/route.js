@@ -1,5 +1,5 @@
 // Relative, so it resolves under whatever path serves the page: /ors from
-// serve.js, /mapper/ors behind Apache. Both proxy it to the ORS server.
+// serve.js, /ors behind Apache. Both proxy it to the ORS server.
 export const ORS_BASE_URL = 'ors'
 export const PROFILE = 'foot-walking'
 
@@ -31,7 +31,7 @@ export function saveRoutePref(store, id) {
   return clean
 }
 
-// The deployed mount checks a token query parameter on every request and sets
+// The deployed vhost checks a token query parameter on every request and sets
 // no cookie, so the token the page was opened with has to ride along.
 export function directionsUrl(search = '') {
   const url = ORS_BASE_URL + '/v2/directions/' + PROFILE + '/geojson'

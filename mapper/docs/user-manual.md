@@ -12,13 +12,13 @@ window stops the server. Set `MAPPER_PORT` to use another port; if the port is
 taken, the launcher exits with an error and opens no window. Only one instance
 runs at a time (see [install.md](install.md#port)).
 
-## Using mapper from apps.rkroll.com
+## Using mapper from mapper.rkroll.com
 
-mapper is also served at `https://apps.rkroll.com/mapper/`, in any browser and
+mapper is also served at `https://mapper.rkroll.com/`, in any browser and
 from any network. Open it with the shared link, which carries an access token:
 
 ```
-https://apps.rkroll.com/mapper/?token=<32 hex digits>
+https://mapper.rkroll.com/?token=<32 hex digits>
 ```
 
 Without a valid token the server refuses the page. Keep the `?token=` part when

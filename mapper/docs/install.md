@@ -46,14 +46,12 @@ different server, set `MAPPER_ORS_URL` to its `http://` base URL, ending in
 `/ors`, before running `./mapper`. No rebuild is needed. The `foot-walking`
 profile is the `PROFILE` constant in `src/route.js`.
 
-## Deploying to apps.rkroll.com
+## Deploying to mapper.rkroll.com
 
 `deploy.conf` deploys mapper with
-[deploy.sh](https://github.com/jbroll/deploy.sh) as a path mount on the
-`apps.rkroll.com` vhost. The vhost is the root project, deployed from
-`~/src/rkroll.com/apps`. It must have been deployed by a deploy.sh that
-includes mounted apps in the vhost; mapper's configure stage warns when it
-was not.
+[deploy.sh](https://github.com/jbroll/deploy.sh) as a standalone vhost with
+its own certificate and token store, so a mapper token opens only mapper.
+Tokens are per-host: files under `/etc/apache-token-auth/tokens/mapper.rkroll.com/`.
 
 ```bash
 npm install                            # the build stage runs npm run build here
@@ -66,15 +64,14 @@ from `mapper/`, with deploy.sh checked out beside this repo.
 What the deploy sets up:
 
 - `dist/index.html` synced to `/var/www/mapper` and served at
-  `https://apps.rkroll.com/mapper/`. Only `dist/` is copied: the apache
+  `https://mapper.rkroll.com/`. Only `dist/` is copied: the apache
   module's configure stage syncs `dist/` when it exists, never the sources or
   `node_modules`.
-- `/mapper/ors` proxied to `https://symon.rkroll.com:8443/routing/ors`.
-- Token auth over the whole `/mapper` mount, page and proxy alike. A request
+- `/ors` proxied to `https://symon.rkroll.com:8443/routing/ors`.
+- Token auth over the whole vhost, page and proxy alike. A request
   passes with `?token=<32 hex>` in its query string, and there are no cookies,
   so the page forwards its own token on each routing request.
-- No certificate of its own: `letsencrypt` is left out of `DEPLOY_TYPES`
-  because the `apps.rkroll.com` vhost owns the cert.
+- Own certificate via `letsencrypt` in `DEPLOY_TYPES`.
 
 ## Desktop menu and autostart
 

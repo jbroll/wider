@@ -302,14 +302,14 @@ it:
 | Served from | Request goes to | Proxied to |
 |---|---|---|
 | `serve.js`, `http://127.0.0.1:8737/` | `/ors/v2/...` | `http://192.168.1.169:8082/ors/v2/...` |
-| Apache, `https://apps.rkroll.com/mapper/` | `/mapper/ors/v2/...` | `https://symon.rkroll.com:8443/routing/ors/v2/...` |
+| Apache, `https://mapper.rkroll.com/` | `/ors/v2/...` | `https://symon.rkroll.com:8443/routing/ors/v2/...` |
 
 The request is same-origin, so ORS needs no CORS headers. `serve.js` passes any method
 under `/ors/` through with the body streamed and the status and headers sent
 back, and answers 502 when ORS cannot be reached. `MAPPER_ORS_URL` overrides
 its target, which is how `test/serve.test.js` points it at a fake.
 
-The Apache mount checks a `token` query parameter on every request, including
+The Apache vhost checks a `token` query parameter on every request, including
 the proxied ones, and sets no cookie. `directionsUrl` therefore takes the
 page's query string (`route.jsx` passes `window.location.search`, keeping
 `route.js` pure) and appends `?token=` when the page was opened with one. No

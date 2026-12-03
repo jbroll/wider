@@ -5,7 +5,7 @@ their desktop with wider and want a map that sits in a slot like any other
 application. It runs as a Chromium `--app` window with `WM_CLASS` `Mapper`,
 and has saved places with a choice of marker icon, five map styles, label and
 marker size and color controls, and walking routes between saved places. The
-same page is also served at `https://apps.rkroll.com/mapper/` behind a token
+same page is also served at `https://mapper.rkroll.com/` behind a token
 link.
 
 ```bash
