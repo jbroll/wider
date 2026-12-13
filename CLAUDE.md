@@ -4,13 +4,13 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-Wider is a Tcl/Tk window arranger for X11 Linux desktops. It manages window positions using named "slots" with WM_WINDOW_ROLE identity, enabling reliable multi-window layouts and position swapping. The project also includes TkX, a C extension for X11 features not available in standard Tk, shooter, a screenshot capture tool, and mapper, a chromeless OpenStreetMap window.
+Wider is a Tcl/Tk window arranger for X11 Linux desktops. It manages window positions using named "slots" with WM_WINDOW_ROLE identity, enabling reliable multi-window layouts and position swapping. The project also includes shooter, a screenshot capture tool, and mapper, a chromeless OpenStreetMap window. wider and shooter use TkX, a C extension for X11 features not available in standard Tk, which lives in jbr.tcl.
 
 ## Building and Running
 
 ```bash
-# Build TkX extension (requires critcl)
-make
+# Install the TkX extension from jbr.tcl (requires critcl)
+make -C ~/src/jbr.tcl/tkx install
 
 # Run GUI with slot monitoring (default)
 tclsh wider/wider.tcl
@@ -29,14 +29,13 @@ shooter/shooter
 # Run tests
 tclsh wider/test_units.tcl         # Unit tests (pure functions)
 tclsh wider/test_roundtrip.tcl     # Integration test (window positioning)
-tclsh tkx/test_shape.tcl           # TkX shape extension test
 ```
 
 ## wider, TkX and shooter
 
 Slot format, GUI buttons, monitor mode and autostart are documented in
 [wider/README.md](wider/README.md). The TkX C extension's full API is in
-[tkx/README.md](tkx/README.md). The `win::` and `slot::` APIs are listed in
+`~/src/jbr.tcl/tkx/README.md`. The `win::` and `slot::` APIs are listed in
 header comments at the top of `wider/windows.tcl` and `wider/slots.tcl`; those
 headers are the reference, so update them with the code.
 
@@ -49,8 +48,8 @@ Quirks that bite:
 - `wider/wmctrl.tcl` and the `wm::` namespace are gone. The code is split into
   `windows.tcl` (`win::`, X11 operations over TkX), `slots.tcl` (`slot::`,
   configuration and arrangement), `winlist.tcl`, `monitor.tcl` and `ui.tcl`.
-- Nothing in `wider/` or `shooter/` runs until `make` builds TkX into
-  `tkx/lib/TkX/`. A missing build surfaces as a `package require TkX` failure.
+- Nothing in `wider/` or `shooter/` runs until TkX is installed to `~/lib/TkX/`
+  from jbr.tcl. A missing install surfaces as a `package require TkX` failure.
 - shooter needs a 32-bit visual and must be started through the `shooter/shooter`
   wrapper, which passes `-visual "truecolor 32"` to wish.
 
@@ -84,8 +83,7 @@ Quirks that bite:
 
 ## External Dependencies
 
-- `critcl` - For building TkX extension
+- TkX from jbr.tcl (`tkx/`), which needs `critcl` and libX11, libXext, libXrender to build
 - `xrandr` - Monitor enumeration (shooter only)
 - Tcl 9.0+, Tk
-- X11 libraries: libX11, libXext, libXrender
 - Node 22+ and `chromium` (mapper only)

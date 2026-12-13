@@ -16,7 +16,6 @@ while {[file type $script] eq "link"} {
     set script [file join [file dirname $script] [file readlink $script]]
 }
 set script_dir [file dirname [file normalize $script]]
-lappend auto_path [file join $script_dir .. tkx lib]
 tcl::tm::path add $env(HOME)/lib/tcl8/site-tcl
 source [file join $script_dir windows.tcl]
 source [file join $script_dir slots.tcl]

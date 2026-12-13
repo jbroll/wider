@@ -5,14 +5,8 @@ Window arranger for X11. Saves and restores window positions using named slots.
 ## Requirements
 
 - Tcl 9.0+, Tk
-- critcl (for building TkX)
-- X11 libraries: libX11, libXext, libXrender
-
-## Building
-
-```
-make
-```
+- The TkX package from jbr.tcl, installed with
+  `make -C ~/src/jbr.tcl/tkx install`
 
 ## wider.tcl
 

@@ -1,13 +1,13 @@
 # Install
 
-Covers wider, shooter and TkX. mapper has its own
+Covers wider and shooter. mapper has its own
 [install.md](../mapper/docs/install.md).
 
 ## Requirements
 
 - Tcl 9.0+, Tk
-- critcl 3.2+, to build TkX
-- X11 libraries: libX11, libXext, libXrender
+- The TkX package, which lives in jbr.tcl's `tkx/`. Its own requirements
+  (critcl, the X11 libraries) are in that directory's README.
 - `xrandr`, for shooter's monitor check
 - For the wider GUI only: the `jbr::layout` and `jbr::func` packages from
   jbr.tcl, found through the module path `~/lib/tcl8/site-tcl`, and
@@ -19,18 +19,17 @@ Some paths are hardcoded to the author's machine:
 | Path | Where |
 |---|---|
 | `/home/john/bin/wish9.1` | `wider/wider.tcl` shebang and `shooter/shooter` |
-| `../../critcl/lib` (relative to `tkx/`) | `tkx/Makefile`, passed to critcl as `TCLLIBPATH` |
 | `/home/john/src/jbr.tcl/layout/layoutscroll.tcl` | `wider/wider.tcl` |
 
 ## Build
 
 ```bash
-make
+make -C ~/src/jbr.tcl/tkx install
 ```
 
-Builds TkX into `tkx/lib/TkX/`. wider and shooter find it through
-`tkx/lib` relative to their own directory; nothing runs until it is built.
-`make clean` removes the build.
+Builds TkX and copies it to `~/lib/TkX/`, which is on the default `auto_path`
+of a Tcl installed under `~`. Nothing in wider itself is built. wider and
+shooter fail at `package require TkX` until TkX is installed.
 
 ## Configuration
 
@@ -47,5 +46,6 @@ The slot file format is in [wider/README.md](../wider/README.md#slots).
 
 ```bash
 git pull
-make
 ```
+
+Rebuild TkX as above when jbr.tcl's `tkx/` changes.

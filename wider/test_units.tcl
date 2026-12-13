@@ -2,7 +2,6 @@
 # Unit tests for windows.tcl and slots.tcl
 
 set script_dir [file dirname [info script]]
-lappend auto_path [file join $script_dir .. tkx lib]
 source [file join $script_dir windows.tcl]
 source [file join $script_dir slots.tcl]
 
